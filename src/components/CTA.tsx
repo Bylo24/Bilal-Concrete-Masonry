@@ -3,6 +3,7 @@
  * PURPOSE: Full-width band that drives the visitor toward conversion.
  * REMIX: Optional. Edit copy via src/config/site.ts (`ctaBand`).
  */
+import { ArrowRight } from "lucide-react";
 import { site, ctaBand } from "@/config/site";
 
 const CTA = () => {
@@ -17,9 +18,10 @@ const CTA = () => {
         </p>
         <a
           href={site.cta.primary.href}
-          className="inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-background text-foreground px-10 py-4 text-sm font-semibold tracking-wider uppercase rounded-sm transition-opacity duration-200 hover:opacity-90"
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-background text-foreground px-10 py-4 text-sm font-semibold uppercase rounded-sm transition-opacity duration-200 hover:opacity-90"
         >
           {site.cta.primary.label}
+          <ArrowRight size={17} strokeWidth={2} />
         </a>
       </div>
     </section>

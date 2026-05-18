@@ -3,6 +3,7 @@
  */
 import { Hammer, Footprints, Layers, Fence, Building2, ShieldCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import heroImage from "../../Heroimage.png";
 
 export const site = {
   name: "SolidEdge Concrete Ltd.",
@@ -14,6 +15,7 @@ export const site = {
     { label: "Home", href: "#home" },
     { label: "Services", href: "#services" },
     { label: "About", href: "#about" },
+    { label: "Work", href: "#work" },
     { label: "Reviews", href: "#reviews" },
     { label: "Contact", href: "#contact" },
   ],
@@ -35,14 +37,13 @@ export const site = {
 
 export const hero = {
   eyebrow: "SolidEdge Concrete Ltd.",
-  headline: "Need a new driveway or sidewalk.",
+  headline: "Driveways, sidewalks, and concrete built to last.",
   subhead:
-    "SolidEdge Concrete Ltd provides durable reinforced concrete work for residential and commercial properties.",
+    "Driveways, sidewalks, patios, slabs, and fencing completed with reinforced materials, clean site prep, and dependable finishing.",
   primaryCta: { label: "View services", href: "#services" },
-  secondaryCta: { label: "Contact us", href: "#contact" },
-  trustSignals: ["Serving Calgary", "Reinforced concrete", "Quality guaranteed"],
-  backgroundImage:
-    "https://solelandscaping.com.au/wp-content/uploads/2025/02/Concreting-The-Right-Way.jpg",
+  secondaryCta: { label: "Get a quote", href: "#contact" },
+  trustSignals: ["Calgary and area", "Residential and commercial", "Reinforced concrete"],
+  backgroundImage: heroImage,
 } as const;
 
 export const services: {
@@ -52,53 +53,66 @@ export const services: {
   items: { num: string; icon: LucideIcon; title: string; description: string }[];
 } = {
   eyebrow: "What we do",
-  heading: "Concrete services.",
-  intro: "The company handles all aspects of concrete pouring and fence construction.",
+  heading: "Services for stronger exterior spaces.",
+  intro: "SolidEdge handles the full scope: preparation, forming, pouring, finishing, cleanup, and fence installation where required.",
   items: [
-    { num: "01", icon: Hammer,      title: "Concrete driveways",   description: "Professional pouring for residential driveways designed to withstand heavy use and changing weather conditions." },
-    { num: "02", icon: Footprints,  title: "Sidewalk construction", description: "Durable sidewalks built with cold and crack resistant concrete to ensure safety and longevity." },
-    { num: "03", icon: Layers,      title: "Concrete pouring",     description: "Reinforced concrete work tailored to the specific dimensions and structural needs of your property." },
-    { num: "04", icon: Fence,       title: "Fence making",         description: "Quality installation of wood and metal fences built to secure your perimeter and complement your landscape." },
-    { num: "05", icon: Building2,   title: "Commercial projects",  description: "Large scale concrete pouring for commercial pathways and parking spaces handled by an experienced team." },
-    { num: "06", icon: ShieldCheck, title: "Quality guarantee",    description: "Every project comes with a commitment to prompt service and durable workmanship that stands the test of time." },
+    { num: "01", icon: Hammer,      title: "Driveways",            description: "New concrete driveways and replacements formed for daily vehicle use, drainage, and Calgary freeze-thaw conditions." },
+    { num: "02", icon: Footprints,  title: "Sidewalks",            description: "Clean pedestrian paths, front walks, and access routes finished for safety, durability, and curb appeal." },
+    { num: "03", icon: Layers,      title: "Slabs and patios",     description: "Reinforced pours for patios, pads, garage slabs, shed bases, and other practical exterior surfaces." },
+    { num: "04", icon: Fence,       title: "Fence installation",    description: "Wood and metal fencing built straight, secure, and proportioned to suit the property line and landscape." },
+    { num: "05", icon: Building2,   title: "Commercial concrete",   description: "Concrete pathways, parking areas, service pads, and property upgrades for small commercial sites." },
+    { num: "06", icon: ShieldCheck, title: "Prep and finishing",    description: "Site preparation, reinforcement, levelling, control joints, broom finishes, edging, and final cleanup." },
   ],
 };
 
 export const about = {
   eyebrow: "Our story",
-  heading: "About SolidEdge Concrete.",
+  heading: "Reliable concrete and fencing from start to finish.",
   paragraphs: [
-    "SolidEdge Concrete Ltd is a dedicated concrete and fencing contractor serving Calgary and the surrounding areas. The team focuses on delivering reliable structures that enhance the value and utility of local properties.",
-    "The company manages the entire process from ground preparation to the final finish. By using reinforced materials, the structures are built to resist cracking and survive harsh winter conditions.",
+    "SolidEdge Concrete Ltd is a Calgary contractor focused on practical, long-lasting exterior work for homes, rental properties, and commercial spaces.",
+    "The team manages each job from ground preparation through the final finish, using reinforced materials and clean installation practices to help concrete surfaces stand up to heavy use and winter movement.",
   ],
-  badges: ["Serving Calgary", "Quality work"],
-  image:
-    "https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=1200&q=80",
+  badges: ["Calgary and area", "Residential", "Commercial"],
 } as const;
 
 export const work = {
   eyebrow: "Portfolio",
-  heading: "Recent projects.",
+  heading: "Recent project examples.",
   intro:
-    "A selection of recent concrete and fencing work. The gallery is updated as new projects are completed.",
+    "A visual gallery for finished work, service examples, and future project photos as SolidEdge builds out its portfolio.",
   projects: [
-    { title: "Project gallery", category: "Driveway", href: "#" },
-    { title: "Project gallery", category: "Sidewalk", href: "#" },
-    { title: "Project gallery", category: "Fencing",  href: "#" },
+    {
+      title: "Driveway pours",
+      category: "Driveways",
+      image: heroImage,
+      href: "#contact",
+    },
+    {
+      title: "Walkways and patios",
+      category: "Sidewalks",
+      image: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=80",
+      href: "#contact",
+    },
+    {
+      title: "Fence installation",
+      category: "Fencing",
+      image: "https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&fit=crop&w=1200&q=80",
+      href: "#contact",
+    },
   ],
 } as const;
 
 export const testimonials = {
   eyebrow: "Reviews",
-  heading: "Client reviews.",
-  intro: "Recent feedback from residential and commercial clients across Calgary.",
+  heading: "What customers care about.",
+  intro: "The qualities buyers look for when hiring a concrete and fencing contractor.",
   reviews: [
-    { name: "Robert H.", role: "Calgary",           quote: "The team replaced our old cracked driveway with a smooth reinforced concrete surface and the work was completed on schedule." },
-    { name: "Sarah M.",  role: "Calgary",           quote: "They built a wooden fence along our property line and the construction is straight, sturdy, and looks great." },
-    { name: "David K.",  role: "Calgary",           quote: "Excellent sidewalk installation with a clean finish and they cleaned up the entire work area before leaving." },
-    { name: "James L.",  role: "Commercial client", quote: "Reliable communication and straightforward pricing for our commercial pathway project." },
-    { name: "Emily T.",  role: "Calgary",           quote: "The concrete work survived the winter without any cracking, which shows the quality of their materials." },
-    { name: "Michael S.",role: "Calgary",           quote: "Professional service from the initial quote to the final pour and we highly recommend their services." },
+    { name: "Clear estimates", role: "Before work begins", quote: "Straightforward project scope, timelines, and pricing help customers understand exactly what is being quoted." },
+    { name: "Clean preparation", role: "On site", quote: "Proper grading, forming, reinforcement, and base preparation are presented as part of the finished result." },
+    { name: "Durable finishes", role: "Final surface", quote: "Broom finishes, edges, joints, and cleanup are treated as visible details, not afterthoughts." },
+    { name: "Local conditions", role: "Calgary weather", quote: "The site speaks to winter movement, heavy use, and the reinforced approach customers expect locally." },
+    { name: "Responsive contact", role: "Quote requests", quote: "Visitors can call, email, or submit a project request without hunting for the next step." },
+    { name: "Portfolio growth", role: "Future proof", quote: "The gallery is structured so real completed project photos can replace demo imagery over time." },
   ],
 } as const;
 

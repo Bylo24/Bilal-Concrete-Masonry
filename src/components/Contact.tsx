@@ -2,7 +2,7 @@
  * SECTION: Contact — form with project type dropdown + contact details.
  */
 import { useState } from "react";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { MapPin, Phone, Mail, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { site, contact } from "@/config/site";
 
@@ -10,27 +10,34 @@ const Contact = () => {
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
     const form = e.currentTarget;
-    try {
-      // TODO: wire form submission to Lovable Cloud or an email service.
-      await new Promise((r) => setTimeout(r, 400));
-      toast({
-        title: "Message received",
-        description: "Thanks, we will be in touch shortly.",
-      });
-      form.reset();
-    } catch {
-      toast({
-        title: "Something went wrong",
-        description: "Please try again or contact us directly.",
-        variant: "destructive",
-      });
-    } finally {
-      setSubmitting(false);
-    }
+    const formData = new FormData(form);
+    const name = String(formData.get("name") || "");
+    const email = String(formData.get("email") || "");
+    const phone = String(formData.get("phone") || "");
+    const projectType = String(formData.get("projectType") || "");
+    const message = String(formData.get("message") || "");
+
+    const body = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone}`,
+      `Project type: ${projectType}`,
+      "",
+      "Project details:",
+      message || "No additional details provided.",
+    ].join("\n");
+
+    const subject = encodeURIComponent(`Quote request: ${projectType || "Concrete project"}`);
+    window.location.href = `mailto:${site.contact.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
+    toast({
+      title: "Opening email",
+      description: "Your message has been prepared in your email app.",
+    });
+    setSubmitting(false);
   };
 
   return (
@@ -38,7 +45,7 @@ const Contact = () => {
       <div className="section-container">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-16">
           <div className="lg:col-span-5">
-            <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] uppercase text-muted-foreground mb-3 sm:mb-4 block font-sans">
+            <span className="text-[10px] sm:text-xs font-semibold uppercase text-muted-foreground mb-3 sm:mb-4 block font-sans">
               {contact.eyebrow}
             </span>
             <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-foreground leading-[1] mb-5 sm:mb-6 text-balance">
@@ -68,7 +75,7 @@ const Contact = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-6 lg:col-start-7 bg-background p-6 sm:p-8 md:p-10 rounded-sm border border-border">
+          <div className="lg:col-span-6 lg:col-start-7 bg-background p-6 sm:p-8 md:p-10 rounded-sm border border-border shadow-[0_18px_45px_-35px_rgba(0,0,0,0.35)]">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-6">
                 <Field id="c-name" label="Name" name="name" required />
@@ -77,7 +84,7 @@ const Contact = () => {
               <div className="grid sm:grid-cols-2 gap-6">
                 <Field id="c-phone" label="Phone" name="phone" type="tel" required />
                 <div>
-                  <label htmlFor="c-type" className="block text-xs font-semibold text-foreground mb-2 font-sans tracking-[0.15em] uppercase">
+                  <label htmlFor="c-type" className="block text-xs font-semibold text-foreground mb-2 font-sans uppercase">
                     Project type
                   </label>
                   <select
@@ -95,7 +102,7 @@ const Contact = () => {
                 </div>
               </div>
               <div>
-                <label htmlFor="c-message" className="block text-xs font-semibold text-foreground mb-2 font-sans tracking-[0.15em] uppercase">
+                <label htmlFor="c-message" className="block text-xs font-semibold text-foreground mb-2 font-sans uppercase">
                   Message
                 </label>
                 <textarea
@@ -108,8 +115,9 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center w-full sm:w-auto gap-3 bg-primary text-primary-foreground px-10 py-4 text-sm font-semibold font-sans tracking-[0.15em] uppercase rounded-sm transition-opacity duration-200 hover:opacity-90 disabled:opacity-50 mt-2"
+                className="inline-flex items-center justify-center w-full sm:w-auto gap-3 bg-primary text-primary-foreground px-10 py-4 text-sm font-semibold font-sans uppercase rounded-sm transition-opacity duration-200 hover:opacity-90 disabled:opacity-50 mt-2"
               >
+                <Send size={16} strokeWidth={2} />
                 {submitting ? "Sending" : "Send message"}
               </button>
             </form>
@@ -134,7 +142,7 @@ const Field = ({
   required?: boolean;
 }) => (
   <div>
-    <label htmlFor={id} className="block text-xs font-semibold text-foreground mb-2 font-sans tracking-[0.15em] uppercase">
+    <label htmlFor={id} className="block text-xs font-semibold text-foreground mb-2 font-sans uppercase">
       {label}
     </label>
     <input

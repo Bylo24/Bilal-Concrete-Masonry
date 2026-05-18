@@ -25,7 +25,7 @@ const Testimonials = () => {
       <div className="section-container">
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 mb-8 md:mb-14 lg:items-end">
           <div className="lg:col-span-7">
-            <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] uppercase text-muted-foreground mb-3 sm:mb-4 block font-sans">
+            <span className="text-[10px] sm:text-xs font-semibold uppercase text-muted-foreground mb-3 sm:mb-4 block font-sans">
               {testimonials.eyebrow}
             </span>
             <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-foreground leading-[1] text-balance">
@@ -47,7 +47,7 @@ const Testimonials = () => {
                 <article
                   key={review.name}
                   className={[
-                    "absolute inset-0 rounded-2xl border border-border bg-card p-6 sm:p-7 transition-all duration-700 ease-out",
+                    "absolute inset-0 rounded-sm border border-border bg-card p-6 sm:p-7 transition-all duration-700 ease-out",
                     isActive ? "opacity-100 translate-x-0" : "pointer-events-none opacity-0 translate-x-3",
                   ].join(" ")}
                   aria-hidden={!isActive}
@@ -89,7 +89,7 @@ const Testimonials = () => {
           {reviews.map((review) => (
             <article
               key={review.name}
-              className="rounded-2xl border border-border bg-card p-7 transition-transform duration-300 hover:-translate-y-0.5"
+              className="rounded-sm border border-border bg-card p-7 transition-transform duration-300 hover:-translate-y-0.5"
             >
               <div className="flex items-center justify-between gap-4 mb-5">
                 <div className="flex items-center gap-1 text-foreground">

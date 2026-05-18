@@ -16,12 +16,14 @@ const Footer = () => {
             </p>
           </div>
           <div className="md:col-span-3 md:col-start-7">
-            <p className="text-xs font-semibold text-white mb-3 sm:mb-4 font-sans tracking-[0.2em] uppercase">Navigate</p>
+            <p className="text-xs font-semibold text-white mb-3 sm:mb-4 font-sans uppercase">Navigate</p>
             <div className="space-y-2.5">
               {[
                 { label: "Services", href: "#services" },
                 { label: "About", href: "#about" },
+                { label: "Work", href: "#work" },
                 { label: "Reviews", href: "#reviews" },
+                { label: "Contact", href: "#contact" },
               ].map((link) => (
                 <a
                   key={link.href}
@@ -34,7 +36,7 @@ const Footer = () => {
             </div>
           </div>
           <div className="md:col-span-3 md:col-start-10">
-            <p className="text-xs font-semibold text-white mb-3 sm:mb-4 font-sans tracking-[0.2em] uppercase">Contact</p>
+            <p className="text-xs font-semibold text-white mb-3 sm:mb-4 font-sans uppercase">Contact</p>
             <div className="space-y-2.5 text-sm text-white/70">
               <a href={site.contact.phoneHref} className="block hover:text-white transition-colors duration-200">
                 {site.contact.phone}
