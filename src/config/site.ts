@@ -43,7 +43,8 @@ export const hero = {
   primaryCta: { label: "View services", href: "#services" },
   secondaryCta: { label: "Get a quote", href: "#contact" },
   trustSignals: ["Calgary and area", "Residential and commercial", "Reinforced concrete"],
-  backgroundImage: heroImage,
+  backgroundImage:
+    "https://solelandscaping.com.au/wp-content/uploads/2025/02/Concreting-The-Right-Way.jpg",
 } as const;
 
 export const services: {
@@ -84,13 +85,13 @@ export const work = {
     {
       title: "Driveway pours",
       category: "Driveways",
-      image: heroImage,
+      image: "https://static.concretenetwork.com/photo-gallery/images/424x318Exact_0x22/concrete-driveways_8/driveway-marston-concrete_72339.JPG",
       href: "#contact",
     },
     {
       title: "Walkways and patios",
       category: "Sidewalks",
-      image: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=80",
+      image: "https://mypavementguy.com/wp-content/uploads/bigstock-Commercial-Outdoor-Sidewalk-La-54182753.jpg",
       href: "#contact",
     },
     {

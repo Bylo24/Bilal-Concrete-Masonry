@@ -11,7 +11,7 @@ const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-surface-dark/95 border-b border-white/10 backdrop-blur-md" id="home">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-surface-dark border-b border-white/10" id="home">
       <div className="section-container flex items-center justify-between h-16 md:h-20">
         <a href="/" className="flex items-center">
           <img src={logoDesktop} alt={site.name} className="hidden md:block h-10 w-auto" />
