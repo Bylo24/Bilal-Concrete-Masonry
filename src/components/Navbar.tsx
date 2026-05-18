@@ -4,8 +4,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { site } from "@/config/site";
-import logoDesktop from "@/assets/logo-desktop.png";
-import logoMobile from "@/assets/logo-mobile.jpg";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -13,9 +11,18 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-surface-dark border-b border-white/10" id="home">
       <div className="section-container flex items-center justify-between h-16 md:h-20">
-        <a href="/" className="flex items-center">
-          <img src={logoDesktop} alt={site.name} className="hidden md:block h-10 w-auto" />
-          <img src={logoMobile} alt={site.name} className="md:hidden h-10 w-10 rounded-sm object-cover" />
+        <a href="/" className="flex items-center gap-3 text-white">
+          <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-primary text-sm font-bold text-primary-foreground">
+            B
+          </span>
+          <span className="hidden sm:block">
+            <span className="block text-sm font-semibold uppercase leading-none tracking-[0.08em]">
+              Bilal
+            </span>
+            <span className="mt-1 block text-[10px] font-semibold uppercase leading-none text-white/60">
+              Concrete & Masonry
+            </span>
+          </span>
         </a>
 
         <div className="hidden md:flex items-center gap-7 lg:gap-9">

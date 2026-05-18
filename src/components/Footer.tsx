@@ -2,7 +2,6 @@
  * SECTION: Footer — dark.
  */
 import { site } from "@/config/site";
-import logoDesktop from "@/assets/logo-desktop.png";
 
 const Footer = () => {
   return (
@@ -10,9 +9,21 @@ const Footer = () => {
       <div className="section-container py-12 sm:py-14 md:py-20">
         <div className="grid sm:grid-cols-2 md:grid-cols-12 gap-8 md:gap-10 items-start">
           <div className="sm:col-span-2 md:col-span-5">
-            <img src={logoDesktop} alt={site.name} className="h-9 w-auto mb-4" />
+            <a href="/" className="mb-4 inline-flex items-center gap-3 text-white">
+              <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-primary text-sm font-bold text-primary-foreground">
+                B
+              </span>
+              <span>
+                <span className="block text-sm font-semibold uppercase leading-none tracking-[0.08em]">
+                  Bilal
+                </span>
+                <span className="mt-1 block text-[10px] font-semibold uppercase leading-none text-white/60">
+                  Concrete & Masonry
+                </span>
+              </span>
+            </a>
             <p className="text-sm text-white/70 leading-relaxed max-w-sm">
-              SolidEdge Concrete Ltd. Serving Calgary and surrounding areas.
+              {site.name}. {site.tagline}
             </p>
           </div>
           <div className="md:col-span-3 md:col-start-7">
@@ -46,7 +57,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="mt-10 sm:mt-14 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-white/60">
-          <span>Copyright {new Date().getFullYear()} SolidEdge Concrete Ltd. All rights reserved.</span>
+          <span>Copyright {new Date().getFullYear()} {site.name}. All rights reserved.</span>
         </div>
       </div>
     </footer>
