@@ -2,7 +2,7 @@
  * SECTION: Contact — form with project type dropdown + contact details.
  */
 import { useState } from "react";
-import { MapPin, Phone, Mail, Send } from "lucide-react";
+import { Clock, MapPin, Phone, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { site, contact } from "@/config/site";
 
@@ -30,6 +30,16 @@ const Contact = () => {
       "Project details:",
       message || "No additional details provided.",
     ].join("\n");
+
+    if (!site.contact.email) {
+      window.location.href = site.contact.phoneHref;
+      toast({
+        title: "Opening phone",
+        description: "Call Bilal Concrete & Masonry to discuss your project.",
+      });
+      setSubmitting(false);
+      return;
+    }
 
     const subject = encodeURIComponent(`Quote request: ${projectType || "Concrete project"}`);
     window.location.href = `mailto:${site.contact.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
@@ -63,14 +73,23 @@ const Contact = () => {
                 </a>
               </div>
               <div className="flex items-start gap-4">
-                <Mail size={18} className="text-primary mt-1 shrink-0" strokeWidth={1.5} />
-                <a href={`mailto:${site.contact.email}`} className="text-sm text-foreground hover:text-primary transition-colors">
-                  {site.contact.email}
+                <MapPin size={18} className="text-primary mt-1 shrink-0" strokeWidth={1.5} />
+                <a
+                  href={site.contact.mapsHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
+                  {site.contact.address}
                 </a>
               </div>
               <div className="flex items-start gap-4">
-                <MapPin size={18} className="text-primary mt-1 shrink-0" strokeWidth={1.5} />
-                <p className="text-sm text-muted-foreground">{site.contact.location}</p>
+                <Clock size={18} className="text-primary mt-1 shrink-0" strokeWidth={1.5} />
+                <div className="space-y-1 text-sm text-muted-foreground">
+                  {site.contact.hours.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -118,7 +137,7 @@ const Contact = () => {
                 className="inline-flex items-center justify-center w-full sm:w-auto gap-3 bg-primary text-primary-foreground px-10 py-4 text-sm font-semibold font-sans uppercase rounded-sm transition-opacity duration-200 hover:opacity-90 disabled:opacity-50 mt-2"
               >
                 <Send size={16} strokeWidth={2} />
-                {submitting ? "Sending" : "Send message"}
+                {submitting ? "Opening" : site.contact.email ? "Send message" : "Call about project"}
               </button>
             </form>
           </div>

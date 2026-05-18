@@ -8,7 +8,7 @@ export const site = {
   name: "Bilal Concrete & Masonry",
   tagline: "Concrete and masonry built for lasting strength.",
   description:
-    "Bilal Concrete & Masonry delivers durable concrete flatwork, masonry repairs, retaining walls, and hardscape construction for residential and commercial properties.",
+    "Bilal Concrete & Masonry is a masonry contractor in Calgary, Alberta, delivering concrete flatwork, masonry repairs, retaining walls, and hardscape construction.",
 
   nav: [
     { label: "Home", href: "#home" },
@@ -25,10 +25,16 @@ export const site = {
   },
 
   contact: {
-    phone: "+1 (403) 427-7150",
-    phoneHref: "tel:+14034277150",
-    email: "info@bilalconcretemasonry.com",
-    location: "Serving residential and commercial properties",
+    phone: "+1 647-501-9014",
+    phoneHref: "tel:+16475019014",
+    email: "",
+    address: "168 Whiteview Rd NE, Calgary, AB T1Y 1P5, Canada",
+    location: "Calgary, Alberta",
+    mapsHref: "https://www.google.com/maps/search/?api=1&query=168%20Whiteview%20Rd%20NE%2C%20Calgary%2C%20AB%20T1Y%201P5%2C%20Canada",
+    hours: [
+      "Monday-Friday: 9 am-5 pm",
+      "Saturday-Sunday: Closed",
+    ],
   },
 
   social: { instagram: "", linkedin: "", twitter: "" },
@@ -41,7 +47,7 @@ export const hero = {
     "Driveways, patios, retaining walls, blockwork, repairs, and structural masonry completed with clean prep, reinforced materials, and dependable finishing.",
   primaryCta: { label: "View services", href: "#services" },
   secondaryCta: { label: "Get a quote", href: "#contact" },
-  trustSignals: ["Concrete flatwork", "Masonry repairs", "Residential and commercial"],
+  trustSignals: ["Calgary masonry contractor", "Concrete flatwork", "Masonry repairs"],
   backgroundImage:
     "https://cdn.ymaws.com/concretenz.org.nz/resource/resmgr/images/retain.jpg",
 } as const;
@@ -125,6 +131,6 @@ export const contact = {
   eyebrow: "Get a quote",
   heading: "Request a quote.",
   intro:
-    "Fill out the form below to receive a straightforward estimate for your next concrete or masonry project.",
+    "Share a few project details or call directly to request a straightforward estimate for your next concrete or masonry project in Calgary.",
   projectTypes: ["Driveway", "Walkway", "Patio or slab", "Retaining wall", "Block or brickwork", "Repair"] as const,
 } as const;

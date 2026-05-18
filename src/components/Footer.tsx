@@ -52,7 +52,19 @@ const Footer = () => {
               <a href={site.contact.phoneHref} className="block hover:text-white transition-colors duration-200">
                 {site.contact.phone}
               </a>
-              <p className="text-xs leading-relaxed pt-1">{site.contact.location}</p>
+              <a
+                href={site.contact.mapsHref}
+                target="_blank"
+                rel="noreferrer"
+                className="block text-xs leading-relaxed pt-1 hover:text-white transition-colors duration-200"
+              >
+                {site.contact.address}
+              </a>
+              <div className="space-y-1 pt-1 text-xs leading-relaxed">
+                {site.contact.hours.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
             </div>
           </div>
         </div>
