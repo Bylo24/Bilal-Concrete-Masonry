@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "functionalchanges",
+  "name": "bilal-concrete-masonry",
   "compatibility_date": "2026-05-04",
   "build": {
     "command": "bun run build"
